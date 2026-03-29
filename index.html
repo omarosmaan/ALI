@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تصور برومو معمل المياه الصحية</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+    :root {
+      --bg: #eef4f8;
+      --white: #ffffff;
+      --text: #0d3555;
+      --muted: #53708a;
+      --primary: #0a5f95;
+      --secondary: #14c8ff;
+      --border: #d8e5ef;
+      --shadow: 0 18px 45px rgba(9, 53, 84, 0.10);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(180deg, #f4f8fb 0%, #edf4f8 100%);
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 28px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 50px 0 24px;
+    }
+
+    .hero-card,
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .logo-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #f7fbfe 0%, #eef7fc 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      min-height: 220px;
+      padding: 18px;
+    }
+
+    .logo-box img {
+      max-width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #e9f8ff;
+      color: var(--primary);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4vw, 50px);
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .quick-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .quick-item {
+      padding: 16px 18px;
+      background: #f7fbfe;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .quick-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    section {
+      padding: 14px 0;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .section-intro {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+
+    .card {
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .card p:last-child,
+    .card ul:last-child,
+    .card ol:last-child { margin-bottom: 0; }
+
+    .muted { color: var(--muted); }
+
+    ul, ol {
+      margin: 0;
+      padding-right: 20px;
+    }
+
+    li { margin-bottom: 10px; }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 20px 78px 20px 20px;
+    }
+
+    .step .num {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    .step h4 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .highlight {
+      padding: 22px;
+      background: linear-gradient(135deg, #0a5f95, #14c8ff);
+      color: #fff;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px 0 42px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(244,248,251,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-inner {
+      width: min(1100px, calc(100% - 28px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      text-decoration: none;
+      font: inherit;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .toolbar a:hover,
+    .toolbar button:hover {
+      background: #f6fbff;
+    }
+
+    @media (max-width: 920px) {
+      .hero-card { grid-template-columns: 1fr; }
+      .quick-info { grid-template-columns: 1fr; }
+      .span-6, .span-4 { grid-column: span 12; }
+    }
+
+    @media print {
+      .toolbar { display: none; }
+      body { background: #fff; }
+      .hero-card, .card, .step { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="nav-links">
+        <a href="#idea">الفكرة</a>
+        <a href="#story">التسلسل</a>
+        <a href="#interviews">المقابلات</a>
+        <a href="#editing">المونتاج</a>
+      </div>
+      <button onclick="window.print()">طباعة / PDF</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="logo-box">
+          <img alt="شعار الشركة" src="./لوغو.png"./>
+        </div>
+        <div>
+          
+          <h1>تصور واضح ومهني لفيديو برومو<br>معمل إنتاج مياه صحية</h1>
+          <p class="lead">
+            هذه السيناريو تشرح بشكل بسيط كيف سننفذ الفيديو، وما الذي سيظهر فيه، وما الرسالة التي سيحملها. الهدف أن تكون الصورة واضحة منذ البداية: الفيديو سيركز على المعمل وخط الإنتاج بوصفه مشروعًا نفذناه نحن من التجهيز حتى التشغيل.
+          </p>
+
+          <div class="quick-info">
+            <div class="quick-item">
+              <strong>هدف الفيديو</strong>
+              إبراز قوة المشروع وجودة التنفيذ
+            </div>
+            <div class="quick-item">
+              <strong>نقطة التركيز</strong>
+              خط الإنتاج والمعمل
+            </div>
+            <div class="quick-item">
+              <strong>النتيجة المطلوبة</strong>
+              فيديو مقنع يرفع الثقة بالشركة أمام العملاء
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="idea">
+      <h2 class="section-title">الفكرة الرئيسية</h2>
+      <p class="section-intro">
+        سنبدأ الفيديو من قلب العمل الحقيقي داخل المعمل، وليس من مقدمة طويلة. المشاهد سيدخل مباشرة إلى خط الإنتاج منذ لحظة تصنيع العبوة، ثم يرى المراحل بشكل متدرج وواضح حتى المنتج النهائي الجاهز للتحميل والتوزيع.
+      </p>
+      <div class="highlight">
+        الفكرة الأساسية: نحن لا نعرض معملًا فقط، بل نعرض مشروعًا متكاملًا قمنا بتجهيزه وتركيبه وتنفيذه، وهو اليوم يعمل على أرض الواقع بكفاءة واحتراف.
+      </div>
+    </section>
+
+    <section id="story">
+      <h2 class="section-title">كيف سيجري الفيديو؟</h2>
+      <p class="section-intro">
+        هذا هو التسلسل المقترح بشكل مختصر وواضح، حتى تكون صورة التنفيذ كاملة أمامكم.
+      </p>
+      <div class="timeline">
+        <div class="step">
+          <div class="num">1</div>
+          <h4>بداية قوية من الخط</h4>
+          <p>نبدأ من لحظة نفخ العبوة، لتكون البداية مباشرة وقوية من داخل العملية الإنتاجية نفسها.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h4>إظهار المراحل الأساسية</h4>
+          <p>ننتقل بين غسل العبوات، التعبئة، التعقيم، ثم وضع الليبل، بحيث يرى المشاهد الخط وهو يعمل بانسيابية.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h4>التجميع والتغليف</h4>
+          <p>بعد ذلك نعرض مرحلة الشرنك والتغليف النهائي، ليظهر المنتج بشكل مرتب وجاهز.</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <h4>التحميل والتوزيع</h4>
+          <p>نختم المراحل الإنتاجية بلقطات نقل المنتج إلى التجميع ثم التحميل، لإظهار أن المشروع ليس نظريًا بل يعمل فعليًا.</p>
+        </div>
+        <div class="step">
+          <div class="num">5</div>
+          <h4>مقابلات قصيرة داعمة</h4>
+          <p>سيكون هناك حديث مختصر من طرف صاحب الشركة ا.علي جدعو ومن طرف صاحب المعمل، لإضافة مصداقية وشهادة حقيقية على نجاح التنفيذ.</p>
+        </div>
+        <div class="step">
+          <div class="num">6</div>
+          <h4>نهاية احترافية</h4>
+          <p>ينتهي الفيديو بلقطات قوية للمعمل والخط أثناء التشغيل، مع تثبيت اسم الشركة كجهة نفذت المشروع.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">ما الذي سيظهر بصريًا؟</h2>
+      <div class="grid">
+        <div class="card span-6">
+          <h3>التركيز الأساسي</h3>
+          <ul>
+            <li>الماكينات وخط الإنتاج أثناء التشغيل.</li>
+            <li>مراحل الإنتاج بشكل مرتب وواضح.</li>
+            <li>المنتج النهائي بجودة عالية.</li>
+            <li>البيئة الحقيقية داخل المعمل.</li>
+          </ul>
+        </div>
+        <div class="card span-6">
+          <h3>العناصر الداعمة</h3>
+          <ul>
+            <li>لقطات للعمال والكادر أثناء العمل.</li>
+            <li>مقابلة قصيرة مع صاحب المعمل.</li>
+            <li>مقابلة قصيرة مع ممثل الشركة.</li>
+            <li>لقطات نهائية مناسبة للنشر والإعلانات.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="interviews">
+      <h2 class="section-title">المقابلات المقترحة</h2>
+      <div class="grid">
+        <div class="card span-6">
+          <h3>حديث ممثل الشركة</h3>
+          <p class="muted">يركز على ما الذي قدمته الشركة في هذا المشروع.</p>
+          <ul>
+            <li>كيف تم تنفيذ هذا المشروع من البداية حتى التشغيل؟</li>
+            <li>ما الذي يميز هذا الخط؟</li>
+            <li>ما القيمة التي قدمتها الشركة للعميل؟</li>
+          </ul>
+        </div>
+        <div class="card span-6">
+          <h3>حديث صاحب المعمل</h3>
+          <p class="muted">يركز على تجربته الفعلية مع الخط والشركة.</p>
+          <ul>
+            <li>كيف كانت تجربته مع تنفيذ المشروع؟</li>
+            <li>ما النتيجة التي لمسها على أرض الواقع؟</li>
+            <li>هل يوصي بالتعامل مع الشركة؟</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="editing">
+      <h2 class="section-title">ملاحظات للمونتاج</h2>
+      <div class="grid">
+        <div class="card span-4">
+          <h3>أسلوب الفيديو</h3>
+          <p>احترافي، نظيف، سريع، ويعطي ثقة عالية بالمشروع.</p>
+        </div>
+        <div class="card span-4">
+          <h3>أولوية المشاهد</h3>
+          <p>المعمل والخط أولًا، أما المقابلات فهي عنصر دعم وليس العنصر الرئيسي.</p>
+        </div>
+        <div class="card span-4">
+          <h3>النتيجة النهائية</h3>
+          <p>فيديو يصلح للعرض على العملاء، والإرسال المباشر، والنشر على المنصات.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    OMAR OSMAN
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const id = link.getAttribute('href');
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
